@@ -2,8 +2,6 @@
 
 **It knows the wrong answer you'll give next.** Try it: https://kkschauhan.github.io/next-mistake/
 
-![A sealed prediction, opened: the student wrote 281 and so did the envelope](docs/trick.gif)
-
 Two students get 7 out of 10 on fractions. One finds a common bottom and multiplies only the tops. The other cross-multiplies. The mark is the same, and the lesson they need isn't.
 
 Wrong answers are rarely random. A student who writes 41 − 38 = 17 is usually following a rule, just not the right one. Next Mistake works out which rule it is, then proves it understood by writing down that student's next wrong answer before they give it.
