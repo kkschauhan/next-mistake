@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Next Mistake: it knows the wrong answer you'll give next</title>
+<meta name="description" content="Make up a wrong maths rule and stick to it. After a few answers, Next Mistake seals your next wrong answer in an envelope before you type it.">
+<meta property="og:title" content="Next Mistake">
+<meta property="og:description" content="It knows the wrong answer you'll give next.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23fff'/><path d='M8 8l16 16M24 8L8 24' stroke='%23cf2e2a' stroke-width='4' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fcfdfd;--line:#d3e3ee;--margin:#eba5a3;--ink:#1c2b4a;--soft:#53617c;--pen:#1f46a8;--red:#c42a26;--env:#e2bd82;--env2:#cfa364;--sq:28px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.55 Andika,Verdana,sans-serif;background-color:var(--paper);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:var(--sq) var(--sq)}
+.page{max-width:1120px;margin:0 auto;padding:28px 28px 56px 84px;position:relative;min-height:100vh}
+.page:before{content:"";position:absolute;top:0;bottom:0;left:55px;border-left:2px solid var(--margin)}
+header{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;justify-content:space-between}
+h1{font-size:44px;line-height:1.1;margin:0;letter-spacing:-.5px}
+h1 s{text-decoration-color:var(--red);text-decoration-thickness:4px}
+h2{font-size:25px;line-height:1.25;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:64ch}
+.lead{font-size:19px;margin:12px 0 24px;max-width:60ch;background:var(--paper)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+button,.btn{font:inherit;color:inherit;cursor:pointer;border:2px solid var(--ink);background:#fff;border-radius:6px;padding:7px 15px;min-height:44px}
+button:hover{background:#eef4fb}
+button.go{background:var(--ink);color:#fff}button.go:hover{background:#2f4370}
+button[aria-selected=true],button[aria-pressed=true]{background:var(--ink);color:#fff}
+nav button{border-color:transparent;background:var(--paper)}
+:focus-visible{outline:3px solid #f2a72e;outline-offset:2px}
+.sheet{background:#fff;border:1px solid #b9cddc;border-radius:4px;padding:24px}
+.play{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+.topics{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.q{min-height:178px;display:flex;align-items:center;font-size:46px;line-height:1.15;flex-wrap:wrap;gap:4px 12px}
+.q.words{font-size:29px}
+.col{display:grid;grid-auto-rows:54px;font-size:42px;text-align:center}
+.col span{width:42px;display:grid;place-items:center}
+.fr{display:inline-grid;text-align:center;font-size:.92em;line-height:1.15;vertical-align:middle;margin:1px 2px}.fr b{font:inherit;color:inherit;display:block;padding:0 4px}.fr b+b{border-top:1.5px solid}.q .fr{font-size:36px}.q .fr b{padding:0 8px}.q .fr b+b{border-top-width:3px}
+.answer{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+input.a{font:700 34px/1 Kalam,cursive;color:var(--pen);width:190px;padding:10px 14px 4px;border:2px solid var(--ink);border-radius:6px;background:#fff}
+.answer .big{font:700 30px/1 Kalam,cursive;color:var(--pen);padding:12px 24px 6px}
+.bar b{white-space:nowrap}#think{background:var(--paper)}#next{margin-top:12px}
+.hint{color:var(--soft);font-size:15px;min-height:24px;margin-top:8px}
+.secret{border-left:5px solid var(--red);padding:4px 0 4px 14px;margin:18px 0 0}
+.past{list-style:none;margin:20px 0 0;padding:0;font:19px/1.7 Kalam,cursive;color:var(--pen);columns:2;column-gap:24px}
+.past li{break-inside:avoid}.past i{font-style:normal;color:var(--red);font-weight:700}
+.envwrap{perspective:900px}
+.env{position:relative;height:190px;background:var(--env);border-radius:6px;overflow:visible;border:1px solid #b88c4d}
+.env .flap{position:absolute;inset:0 0 auto;height:104px;background:var(--env2);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .45s ease;z-index:3;border-radius:6px 6px 0 0}
+.env .note{position:absolute;left:7%;right:7%;top:14px;height:150px;background:#fff;border:1px solid #c9d5de;z-index:2;opacity:0;text-align:center;padding:12px 8px;transition:transform .5s ease .3s,opacity .1s ease .28s}
+.env .front{position:absolute;inset:auto 0 0;height:112px;background:var(--env);z-index:2;border-radius:0 0 6px 6px;display:grid;place-items:center;text-align:center;padding:14px 12px 4px;font-size:16px;line-height:1.35}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .note{opacity:1;transform:translateY(-26px)}
+.env.open .front{z-index:4;height:62px;font-size:15px;padding-top:4px}
+.env.waiting{background:none;border:2px dashed #a9bccb}.env.waiting .flap,.env.waiting .note{display:none}.env.waiting .front{background:none;inset:0;height:auto;color:var(--soft)}
+.note>b{font:700 42px/1.2 Kalam,cursive;color:var(--red);display:block}
+.seal{font:13px/1.4 ui-monospace,Consolas,monospace;color:var(--soft);margin:8px 0 22px;word-break:break-all}
+.bar{margin:0 0 12px}.bar div{height:10px;background:#e8eef4;border-radius:2px;margin-top:4px}.bar div i{display:block;height:100%;background:var(--ink);border-radius:2px;transition:width .35s}
+.bar p{display:flex;justify-content:space-between;gap:14px;margin:0;font-size:15.5px;line-height:1.35}
+.verdict h2{font-size:31px}
+.show{background:#fff7d9;border:1px solid #e8d692;padding:14px 16px;margin:14px 0;border-radius:4px}.show p{margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.groups{display:grid;gap:14px;margin-top:18px}
+.group{display:grid;grid-template-columns:74px minmax(0,1fr);gap:16px;border-top:2px solid var(--ink);padding-top:14px}
+.group .n{font:700 52px/1 Kalam,cursive;color:var(--red)}
+.names{font:18px/1.4 Kalam,cursive;color:var(--pen)}
+textarea{width:100%;min-height:270px;font:15px/1.6 ui-monospace,Consolas,monospace;padding:12px;border:2px solid var(--ink);border-radius:6px;white-space:pre;overflow:auto;color:var(--ink)}
+ol.work{columns:2;padding-left:26px;font-size:18px;margin:0 0 14px}
+.pair{border:2px solid var(--red);border-radius:6px;padding:14px 18px;margin:18px 0}
+table{border-collapse:collapse;background:#fff;width:100%;font-size:16px}th,td{text-align:left;padding:8px 12px;border-bottom:1px solid #cfdbe5}td+td,th+th{text-align:right}
+.tw{overflow-x:auto}
+svg text{font-family:Andika,Verdana,sans-serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+footer{margin-top:44px;font-size:15px;color:var(--soft)}footer span{background:var(--paper)}
+a{color:var(--pen)}
+[hidden]{display:none!important}
+@media(max-width:860px){.page{padding:20px 16px 44px 30px}.page:before{left:14px}.play,.two{grid-template-columns:minmax(0,1fr)}h1{font-size:36px}.sheet{padding:18px}.q{min-height:140px;font-size:38px}.past,ol.work{columns:1}.group{grid-template-columns:50px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:#fff}.page:before,nav,.noprint,footer{display:none!important}.page{padding:0}.sheet{border:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="page">
+<header><h1>Next <s>Mistake</s></h1>
+<nav role="tablist" aria-label="Sections">
+<button role="tab" id="t-play" aria-controls="play">Try to fool it</button>
+<button role="tab" id="t-class" aria-controls="class">Mark a class</button>
+<button role="tab" id="t-proof" aria-controls="proof">Does it work?</button>
+</nav></header>
+
+<main>
+<section id="play" role="tabpanel" aria-labelledby="t-play">
+<p class="lead">Make up a wrong rule and stick to it. After a few answers I’ll write down the wrong answer you’re about to give, and seal it before you type.</p>
+<div class="topics" id="topics" role="group" aria-label="Topic"></div>
+<div class="play">
+<div class="sheet" id="left"></div>
+<div>
+<div class="envwrap"><div class="env waiting" id="env"><div class="flap"></div><div class="note" id="note"></div><div class="front" id="front"></div></div></div>
+<div class="seal" id="seal" aria-live="polite"></div>
+<h3>What I think you’re doing</h3>
+<div id="think" aria-live="polite"></div>
+</div></div>
+</section>
+
+<section id="class" role="tabpanel" aria-labelledby="t-class" hidden>
+<p class="lead noprint">Give everyone the same ten questions. Paste what they wrote, and I’ll sort the class by <b>why</b> they went wrong.</p>
+<div class="topics noprint" id="ctopics" role="group" aria-label="Topic"></div>
+<div class="sheet"><h2>The ten questions</h2><ol class="work" id="work"></ol>
+<div class="noprint"><button id="print">Print the questions</button>
+<h2 style="margin-top:26px"><label for="paste">What they wrote</label></h2><p>One student on each line: the name, then ten answers. Copying cells from a spreadsheet works. This class is made up, so replace it with yours. Nothing you paste leaves this page.</p>
+<textarea id="paste" spellcheck="false"></textarea></div></div>
+<div id="pair" class="noprint"></div><div class="groups noprint" id="groups"></div>
+</section>
+
+<section id="proof" role="tabpanel" aria-labelledby="t-proof" hidden>
+<p class="lead">On simulated students, yes. It hasn’t been tried with real ones yet, and that’s the next thing to do.</p>
+<div id="results"></div>
+</section>
+</main>
+<footer><span>Next Mistake is free and open source: <a href="https://github.com/kkschauhan/next-mistake">code, tests and the maths</a>. The idea of wrong answers as rules goes back to Brown and Burton’s BUGGY (1978). Made by <a href="https://kshitijchauhan.in">Kshitij Chauhan</a>.</span></footer>
+</div>
+<script type="module">
+import {TOPICS, infer, predict, nextQuestion, information, best, shouldStop, habits, worksheet, read, rng} from './engine.js';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const pretty = s => String(s).replace('-', '−');
+const fr = (n, d) => `<span class="fr" role="img" aria-label="${n} over ${d}"><b>${n}</b><b>${d}</b></span>`;
+const mathy = s => esc(s).replace(/(\d+)\/(\d+)/g, (_, a, b) => fr(a, b));
+
+// ---------- tabs ----------
+const tabs = ['play', 'class', 'proof'];
+function go(id) { tabs.forEach(t => { $(t).hidden = t !== id; $('t-' + t).setAttribute('aria-selected', t === id); }); if (id === 'class') drawClass(); if (id === 'proof') drawProof(); }
+tabs.forEach(t => $('t-' + t).onclick = () => { history.replaceState(0, '', '#' + t); go(t); });
+
+// ---------- the game ----------
+let topic = 'subtraction', seen, p, now, sealed, called, tries, secret, over;
+const topicButtons = (box, on, pickOne) => { box.innerHTML = ''; for (const [k, t] of Object.entries(TOPICS)) { const b = document.createElement('button'); b.textContent = t.name; b.setAttribute('aria-pressed', k === on); b.onclick = () => pickOne(k); box.append(b); } };
+
+function start(t = topic, keep) { topic = t; seen = []; called = 0; tries = 0; over = false; sealed = null; if (!keep) secret = null; p = infer(topic, seen); topicButtons($('topics'), topic, k => start(k)); envelope(); choose(); draw(); }
+
+async function hash(s) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+
+// Early on, ask whatever tells us most. Once one wrong answer stands out, seal it.
+function choose() {
+  const t = TOPICS[topic], used = new Set(seen.map(s => s.i));
+  now = nextQuestion(topic, seen, p); sealed = null;
+  if (seen.length < 2) return;
+  let top = -1;
+  t.pool.forEach((q, i) => {
+    if (used.has(i)) return;
+    const g = predict(topic, p, i)[0], v = information(topic, p, i);
+    if (g.chance >= .78 && g.answer !== t.right[i] && v > top) { top = v; now = i; sealed = {answer: g.answer, chance: g.chance}; }
+  });
+  if (sealed) { const mine = sealed; mine.salt = Math.random().toString(36).slice(2, 8); mine.text = `${pretty(t.pool[now].text)} → ${pretty(mine.answer)} · ${mine.salt}`; mine.ready = hash(mine.text).then(h => { mine.hash = h; if (sealed === mine) $('seal').textContent = `Seal ${h.slice(0, 24)}`; }).catch(() => {}); }
+}
+function envelope(state, html) {
+  const e = $('env'); e.className = 'env' + (state === 'open' ? ' open' : state === 'sealed' ? '' : ' waiting');
+  if (state === 'open') { $('note').innerHTML = html[0]; $('front').textContent = html[1]; return; }
+  $('front').innerHTML = state === 'sealed' ? '<span><b>Your next answer is in here.</b><br>Go on, type it.</span>' : esc(html || 'Not sure enough yet. I’ll seal a prediction here when I am.');
+  $('seal').textContent = '';
+}
+
+function show(q) {
+  if (q.kind === 'column') { const [a, b] = q.n.map(String), w = a.length + 1, cell = s => `<span>${s}</span>`;
+    return `<div class="col" role="img" aria-label="${a} minus ${b}" style="grid-template-columns:repeat(${w},42px)">${cell('')}${[...a].map(cell).join('')}${cell('−')}${[...b.padStart(a.length)].map(cell).join('')}<i style="grid-column:1/-1;border-top:3px solid;height:0"></i></div>`; }
+  return `<div>${mathy(q.text)}</div>`;
+}
+const naming = h => !h ? 'No rule I know' : h.bugs.length ? h.bugs.map(b => b.say).join(', and ') : 'Getting these right';
+
+function think() {
+  const t = TOPICS[topic], list = p.map((x, k) => ({x, k})).sort((a, b) => b.x - a.x);
+  const live = p.filter(x => x > .01).length;
+  $('think').innerHTML = !seen.length ? `<p>Nothing yet. I know ${t.procedures.filter(h => !h.odd).length - 1} ways to get ${t.name.toLowerCase()} wrong, counting combinations.</p>` :
+    list.slice(0, 3).filter(o => o.x > .01).map(({x, k}) => `<div class="bar"><p><span>${esc(naming(t.procedures[k]))}</span><b>${x > .99 ? 'over 99' : Math.round(x * 100)}%</b></p><div><i style="width:${x * 100}%"></i></div></div>`).join('') + `<p class="hint">${live === 1 ? 'One explanation left.' : live + ' explanations still possible.'}</p>`;
+}
+
+function draw(message = '') {
+  const t = TOPICS[topic], q = t.pool[now];
+  think();
+  if (over) return verdict();
+  const ask = q.choices ? `<div class="answer">${q.choices.map(c => `<button class="big" data-c="${c}">${c}</button>`).join('')}</div>` :
+    `<form class="answer" id="f"><input class="a" id="a" autocomplete="off" inputmode="${q.kind === 'column' ? 'numeric' : 'text'}" aria-label="Your answer to ${esc(q.text)}"><button class="go">Hand it in</button></form>`;
+  $('left').innerHTML = `<div class="q ${q.choices ? 'words' : ''}">${show(q)}</div>${ask}<div class="hint" id="hint">${esc(message)}</div>` +
+    (secret ? `<div class="secret"><h3>Your secret rule</h3><p>${esc(secret.say)}.<br>${secret.eg.map(e => `${mathy(e[0])} gives <b>${mathy(pretty(e[1]))}</b>`).join('<br>')}</p></div>` :
+      seen.length ? '' : '<p style="margin-top:18px">Can’t think of one? <button id="give">Give me a wrong rule</button></p>') +
+    (seen.length ? `<ul class="past" aria-label="Your answers so far">${seen.map(s => `<li>${mathy(t.pool[s.i].text.replace('Which is bigger, ', '').replace('?', ''))}${t.pool[s.i].choices ? ':' : ' ='} ${mathy(pretty(s.answer))}${s.hit ? ' <i>called it</i>' : ''}</li>`).join('')}</ul>` : '');
+  if ($('give')) $('give').onclick = () => { give(); draw(); };
+  document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => submit(b.dataset.c));
+  if ($('f')) { $('f').onsubmit = e => { e.preventDefault(); submit($('a').value); }; if (seen.length || message) $('a').focus({preventScroll: true}); }
+}
+function give() {
+  const t = TOPICS[topic], one = t.procedures.filter(h => h.bugs.length === 1 && !h.odd), h = one[Math.floor(Math.random() * one.length)];
+  const eg = t.pool.map((q, i) => i).filter(i => h.answers[i] !== t.right[i]).slice(-2).map(i => [t.pool[i].text.replace('Which is bigger, ', '').replace('?', ''), h.answers[i]]);
+  secret = {say: h.bugs[0].say, eg};
+}
+
+function submit(text) {
+  const t = TOPICS[topic], q = t.pool[now], a = read(text, q);
+  if (a === null) { $('hint').textContent = 'I can’t read that. Type a number' + (topic === 'fractions' ? ' or a fraction like 3/4.' : '.'); return; }
+  const one = {i: now, answer: a}, was = sealed;
+  if (was) { tries++; one.hit = was.answer === a; called += one.hit; }
+  seen.push(one); p = infer(topic, seen);
+  if (was) { envelope('open', [`${mathy(t.pool[now].text)}<b>${mathy(pretty(was.answer))}</b>`, one.hit ? 'Called it.' : 'Missed. Good one.']); $('seal').innerHTML = was.hash ? `SHA-256 of “${esc(was.text)}” is ${was.hash.slice(0, 24)}…` : ''; }
+  const top = t.procedures[best(p)], sure = shouldStop(p), wrong = top?.bugs.length;
+  over = (sure && (!wrong || top?.odd || called >= 2)) || called >= 4 || seen.length >= 14;
+  if (over) return draw();
+  if (was) { think(); $('left').querySelectorAll('input,button').forEach(b => b.disabled = true); $('hint').innerHTML = '<button class="go" id="next">Next question</button>'; $('next').onclick = advance; $('next').focus({preventScroll: true}); }
+  else advance();
+}
+function advance() { choose(); envelope(sealed ? 'sealed' : '', sealed ? '' : seen.length >= 2 ? 'Hmm. I need one more look before I commit.' : ''); draw(); }
+
+function verdict() {
+  const t = TOPICS[topic], k = best(p), h = t.procedures[k], n = seen.length;
+  let html;
+  if (!h) html = `<h2>I don’t know this one.</h2><p>Your answers don’t follow any rule I have. A real student like this might be guessing, or might have a rule nobody has told me about. Either way, I’d ask them to talk me through one.</p>`;
+  else if (!h.bugs.length) html = `<h2>You’re getting these right.</h2><p>That’s no fun. Pick a wrong rule and use it every time.</p>`;
+  else {
+    const i = t.pool.findIndex((q, j) => h.answers[j] !== null && h.answers[j] !== t.right[j] && !seen.some(s => s.i === j));
+    html = `<h2>${h.odd ? 'Here’s what I can tell.' : 'Got you.'}</h2>${h.bugs.map(b => `<h3>${esc(b.say)}</h3><div class="show"><p><b>What to show a student who does this:</b> ${mathy(b.clash)}</p></div>`).join('')}` +
+      (i >= 0 ? `<p>You’d say ${mathy(t.pool[i].text)} ${t.pool[i].choices ? 'and pick' : 'is'} <b>${mathy(pretty(h.answers[i]))}</b>. It’s ${mathy(pretty(t.right[i]))}.</p>` : '') +
+      (tries ? `<p>I sealed ${tries} ${tries === 1 ? 'answer' : 'answers'} and called ${called}. It took ${n} questions in all.</p>` : '') +
+      (shouldStop(p) ? `<p class="hint">I stopped because I’m ${Math.max(...p) > .99 ? 'over 99' : Math.floor(Math.max(...p) * 100)}% sure. If a wrong lesson wastes ten minutes, another half-minute question can’t earn its time back.</p>` : '');
+  }
+  $('left').innerHTML = `<div class="verdict" tabindex="-1" id="v">${html}<div class="row"><button class="go" id="again">Try another rule</button><button id="gives">Give me a wrong rule</button></div></div>`;
+  $('again').onclick = () => start(); $('gives').onclick = () => { give(); start(topic, true); }; $('v').focus({preventScroll: true});
+}
+
+// ---------- a whole class ----------
+let ctopic = 'fractions';
+const pasted = {}, sheets = {};
+const CLASS = 'Amara Ben Chidi Daniela Elif Farid Grace Hugo Ines Jonas Keiko Liam Mei Noor Oscar Priya Quinn Rosa Sam Tomás Uma Viktor Wren Yusuf'.split(' ');
+function sample(tp) {
+  const t = TOPICS[tp], r = rng(42), s = sheets[tp], single = t.procedures.filter(h => h.bugs.length && !h.odd).sort((a, b) => b.prior - a.prior).slice(0, 6);
+  return CLASS.map((name, j) => {
+    const h = j % 4 === 3 ? t.procedures[0] : single[Math.floor(r() ** 1.6 * single.length)];
+    return [name, ...s.map(i => { const q = t.pool[i]; if (r() > .04) return h.answers[i]; return q.choices ? q.choices[0] : String(parseInt(t.right[i]) + 1); })].join('\t');
+  }).join('\n');
+}
+function drawClass() {
+  sheets[ctopic] ||= worksheet(ctopic, 10); pasted[ctopic] ??= sample(ctopic);
+  topicButtons($('ctopics'), ctopic, k => { ctopic = k; drawClass(); });
+  $('work').innerHTML = sheets[ctopic].map(i => `<li>${mathy(TOPICS[ctopic].pool[i].text)}</li>`).join('');
+  $('paste').value = pasted[ctopic]; sort();
+}
+function sort() {
+  const t = TOPICS[ctopic], s = sheets[ctopic], kids = [], bad = [];
+  $('paste').value.split('\n').filter(l => l.trim()).forEach(line => {
+    const c = line.split(/\t|,/).map(x => x.trim()), ans = c.slice(1).map((x, j) => (s[j] === undefined || !x ? null : read(x, t.pool[s[j]])));
+    const got = ans.map((answer, j) => ({i: s[j], answer})).filter(x => x.answer !== null);
+    if (got.length < 4) return bad.push(c[0]);
+    const q = infer(ctopic, got), k = best(q);
+    kids.push({name: c[0], h: t.procedures[k], sure: q[k], score: got.filter(x => x.answer === t.right[x.i]).length, of: got.length});
+  });
+  const g = new Map();
+  for (const kid of kids) { const key = kid.sure < .6 ? 'unsure' : naming(kid.h); if (!g.has(key)) g.set(key, {kids: [], h: key === 'unsure' ? undefined : kid.h, key}); g.get(key).kids.push(kid); }
+  const rank = x => (x.h && !x.h.bugs.length ? 2 : x.h ? 0 : 1), list = [...g.values()].sort((a, b) => rank(a) - rank(b) || b.kids.length - a.kids.length);
+  $('groups').innerHTML = (kids.length ? `<h2>${kids.length} students, ${list.filter(x => rank(x) === 0).length} different problems</h2>` : '') + list.map(x => {
+    const right = x.h && !x.h.bugs.length, i = x.h && !right ? t.pool.findIndex((q, j) => x.h.answers[j] !== null && x.h.answers[j] !== t.right[j] && !s.includes(j)) : -1;
+    const title = x.key === 'unsure' ? 'Not enough to say' : right ? 'Fine on this topic' : x.key;
+    return `<div class="group"><div class="n">${x.kids.length}</div><div><h3>${esc(title)}</h3><p class="names">${x.kids.map(k => `${esc(k.name)} ${k.score}/${k.of}`).join(', ')}</p>` +
+      (i >= 0 ? `<p>Next they’d ${t.pool[i].choices ? 'answer' : 'say'} ${mathy(t.pool[i].text)} ${t.pool[i].choices ? 'with' : 'is'} <b>${mathy(pretty(x.h.answers[i]))}</b>.</p>` : '') +
+      (x.h && !right ? x.h.bugs.map(b => `<div class="show"><p>${mathy(b.clash)}</p></div>`).join('') : right ? '' : '<p>Ask them to talk you through one answer.</p>') + '</div></div>';
+  }).join('') + (bad.length ? `<p>I skipped ${bad.map(esc).join(', ')} because there were fewer than four answers I could read.</p>` : '');
+  let pair;
+  for (const a of kids) for (const b of kids) if (!pair && a !== b && a.score === b.score && a.sure > .8 && b.sure > .8 && a.h?.bugs.length === 1 && b.h?.bugs.length === 1 && !a.h.odd && !b.h.odd && a.h !== b.h) pair = [a, b];
+  $('pair').innerHTML = pair ? `<div class="pair"><h2>${esc(pair[0].name)} and ${esc(pair[1].name)} both got ${pair[0].score} out of ${pair[0].of}.</h2><p>${pair.map(k => `<b>${esc(k.name)}</b>: ${esc(k.h.bugs[0].say.toLowerCase())}.`).join('<br>')}</p><p style="margin:0">Same mark, different lesson.</p></div>` : '';
+}
+$('paste').oninput = () => { pasted[ctopic] = $('paste').value; sort(); };
+$('print').onclick = () => print();
+
+// ---------- results ----------
+let R;
+async function drawProof() {
+  if (R) return;
+  try { R = await (await fetch('results.json')).json(); } catch { $('results').innerHTML = '<p>The results file didn’t load. Reload the page to try again.</p>'; return; }
+  const rows = R.byQuestions, W = 640, H = 330, x = n => 46 + (n - 1) / 11 * 430, y = v => 290 - v * 2.6;
+  const line = (k, c, d = '') => `<polyline fill="none" stroke="${c}" stroke-width="3.5" stroke-dasharray="${d}" points="${rows.map(r => x(r.ask) + ',' + y(r[k])).join(' ')}"/>` + rows.map(r => `<circle cx="${x(r.ask)}" cy="${y(r[k])}" r="4.5" fill="${c}"><title>${r.ask} questions: ${r[k]}%</title></circle>`).join('');
+  const last = rows.at(-1), four = rows.find(r => r.ask === 4), eight = rows.find(r => r.ask === 8);
+  $('results').innerHTML = `<div class="sheet"><h2>The wrong answer says more than the cross next to it</h2>
+  <p>After four questions, reading the answers predicts ${four.answers}% of the mistakes a student makes next. The same engine given only right or wrong predicts ${four.ticks}%. After eight it’s ${eight.answers}% against ${eight.ticks}%.</p>
+  <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:760px" role="img" aria-label="Line chart of next mistakes predicted against questions asked. Reading the answers reaches ${eight.answers}% after eight questions, only ticks and crosses reaches ${eight.ticks}%.">
+  ${[0, 25, 50, 75, 100].map(v => `<path d="M46 ${y(v)}H476" stroke="#d6e1ea"/><text x="38" y="${y(v) + 5}" font-size="13" text-anchor="end" fill="#53617c">${v}%</text>`).join('')}
+  ${rows.map(r => `<text x="${x(r.ask)}" y="311" font-size="13" text-anchor="middle" fill="#53617c">${r.ask}</text>`).join('')}
+  <text x="261" y="328" font-size="13" text-anchor="middle" fill="#53617c">Questions asked</text>
+  ${line('ticks', '#c42a26', '7 6')}${line('answers', '#1c2b4a')}
+  <text x="490" y="${y(last.answers) + 5}" font-size="15" fill="#1c2b4a">Reads the answers</text><text x="490" y="${y(last.ticks) + 5}" font-size="15" fill="#c42a26">Only right or wrong</text></svg>
+  <p class="hint">${R.eight.students.toLocaleString('en')} simulated students at each point, ${R.perTopic} in each topic. Each has at least one wrong habit and strays from it 7% of the time. Only counts unseen questions they would get wrong.</p></div>
+  <div class="two" style="margin-top:28px"><div class="sheet"><h2>When students are careless</h2><div class="tw"><table><tr><th>Strays from their own rule</th><th>Mistakes predicted</th></tr>${R.slips.map(s => `<tr><td>${Math.round(s.slip * 100)}% of the time</td><td>${s.predictsMistake}%</td></tr>`).join('')}</table></div></div>
+  <div class="sheet"><h2>When it should say “I don’t know”</h2><div class="tw"><table><tr><th>Student</th><th>Confidently wrong</th></tr><tr><td>Has a habit it knows</td><td>${R.eight.confidentlyWrong}%</td></tr><tr><td>Guesses at random</td><td>${R.guessers.confidentlyWrong}%</td></tr><tr><td>Has a habit I deleted from its list</td><td>${R.missingHabit.confidentlyWrong}%</td></tr></table></div>
+  <p style="margin-top:12px">The last row is its weak spot. My first version blamed the wrong rule 50% of the time. Now it can say that something odd happens with one kind of question without blaming a rule it knows.</p></div></div>
+  <div class="sheet" style="margin-top:28px"><h2>What this doesn’t show</h2><p>These students were made from the same list of rules the engine knows, which is the easiest case. Real students change rules halfway through, get tired and copy. The next step is one teacher, one class and ten questions: seal every prediction, ask two more questions, then count.</p></div>`;
+}
+
+start(); go(tabs.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'play');
+</script>
+</body>
+</html>

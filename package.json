@@ -1,0 +1,8 @@
+{
+  "name": "next-mistake",
+  "version": "1.0.0",
+  "description": "Works out which wrong rule a student is following, then predicts their next wrong answer",
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "test": "node --test", "evaluate": "node evaluate.mjs" }
+}
